@@ -1,0 +1,206 @@
+/* index.css - full styling */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg,#f6f7fb,#ffffff);
+  color: #333;
+}
+
+/* landing / hero */
+.hero {
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.35),
+      rgba(0, 0, 0, 0.35)
+    ),
+    url('../public/images/hero.jpg') no-repeat center/cover;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+.hero h1 { font-size: 3rem; margin: 0 0 12px; letter-spacing: -0.5px; }
+.hero p { font-size: 1.1rem; margin: 0 0 20px; }
+
+/* container */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px 80px;
+}
+
+/* basic buttons */
+.btn-primary {
+  background: linear-gradient(90deg,#6c63ff,#8b5cf6);
+  border: none;
+  padding: 12px 18px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(107,70,255,0.18);
+}
+.btn-primary:hover { transform: translateY(-3px); }
+
+/* grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+}
+
+/* cards */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20,20,50,0.06);
+  padding: 18px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(20,20,50,0.08); }
+
+/* market card */
+.market-card { cursor: pointer; overflow: hidden; text-align: center; }
+.market-card img { width: 100%; height: 180px; object-fit: cover; display:block; }
+.market-card h3 { margin: 12px 0 8px; }
+.market-card.selected { border: 2px solid #6c63ff; transform: scale(1.03); }
+
+/* forms */
+form { display:flex; flex-direction: column; gap:12px; }
+input, textarea, select {
+  padding: 12px; border-radius: 8px; border: 1px solid #e6e6ef; font-size: 1rem;
+}
+textarea { min-height: 100px; resize: vertical; }
+
+/* file input stylish wrapper */
+.file-input-wrapper { position: relative; display: inline-block; }
+.file-input-button {
+  background: linear-gradient(90deg,#6c63ff,#8b5cf6);
+  color:#fff; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:600;
+  display:inline-block;
+}
+.file-input-wrapper input[type="file"] {
+  position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer;
+}
+
+/* request list */
+.request-row { display:flex; gap:12px; align-items:flex-start; }
+.request-row img { width:100px; height:80px; object-fit:cover; border-radius:8px; }
+
+/* chat */
+.chat-box {
+  max-height: 220px; overflow-y: auto; border-radius: 8px; padding: 10px; background: #fbfbfe;
+  border: 1px solid #f0effc;
+}
+.message { display:inline-block; padding:8px 12px; border-radius:16px; margin:8px 0; max-width:70%; }
+.message.user { background: linear-gradient(90deg,#6c63ff,#8b5cf6); color:white; margin-left:auto; }
+.message.helper { background:#f1f1f5; color:#222; }
+
+/* login page */
+.login-card { max-width: 420px; margin: 30px auto; padding: 28px; }
+.login-card label { font-weight:600; font-size:0.95rem; }
+.login-card .role-row { display:flex; gap:12px; align-items:center; }
+
+/* small helpers */
+.kv { color:#666; font-size:0.92rem; }
+.small { font-size:0.9rem; color:#666; }
+.section-title { margin-bottom:10px; font-weight:700; color:#222; }
+/* request status labels */
+.status-open {
+  color: #ff9800;
+  font-weight: 700;
+}
+.status-accepted {
+  color: #2196f3;
+  font-weight: 700;
+}
+.status-completed {
+  color: #4caf50;
+  font-weight: 700;
+}
+/* request status labels */
+.status-open { color: #ff9800; font-weight: 700; }
+.status-accepted { color: #2196f3; font-weight: 700; }
+.status-searching { color: #ff9800; font-weight: 700; }
+.status-found { color: #4caf50; font-weight: 700; }
+.status-notified { color: #00bcd4; font-weight: 700; }
+.status-completed { color: #4caf50; font-weight: 700; }
+
+/* tracking steps */
+/* tracking steps - improved */
+.tracking {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 30px 0;
+  position: relative;
+  padding: 0 10px;
+}
+
+.tracking::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ccc;
+  z-index: 0;
+  border-radius: 2px;
+}
+
+.tracking .step {
+  position: relative;
+  text-align: center;
+  flex: 1;
+  color: #999;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.tracking .step::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0 auto 8px;
+  background: #ccc;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.tracking .step.completed {
+  color: #28a745;
+}
+
+.tracking .step.completed::before {
+  background: #28a745;
+}
+
+
+/* back button */
+
+/* Tracking / progress steps */
+/* Back button */
+/* request status labels */
+
+
+/* back button */
+.btn-back {
+  background: #eee;
+  color: #333;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.btn-back:hover { background: #ddd; }
+
+
+
+
